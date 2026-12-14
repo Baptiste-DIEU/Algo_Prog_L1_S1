@@ -4,7 +4,7 @@ using namespace std;
  
 using type_tab = array<char, 100>;
  
-bool palindrome(type_tab tab, int taille)
+bool palindrome(const type_tab &tab, int taille)
 {
     int i = 0;
     int j = taille - 1;
@@ -22,45 +22,62 @@ bool palindrome(type_tab tab, int taille)
  
     return true;
 }
- 
-bool palindrome_ignore(type_tab tab, int taille)
+
+bool Lettre(char car)
 {
-    int i = 0;
-    int j = taille - 1;
- 
-    while (i < j)
+    if(car >= 'A' && car <= 'Z' || car >= 'a' && car <= 'z')
     {
-        while (i < j && 
-              !((tab[i] >= 'a' && tab[i] <= 'z') ||
-                (tab[i] >= 'A' && tab[i] <= 'Z')))
-        {
-            i = i + 1;
-        }
- 
-        while (i < j &&
-              !((tab[j] >= 'a' && tab[j] <= 'z') ||
-                (tab[j] >= 'A' && tab[j] <= 'Z')))
-        {
-            j = j - 1;
-        }
- 
-        char c1 = tab[i];
-        char c2 = tab[j];
- 
-        if (c1 >= 'A' && c1 <= 'Z')
-            c1 = c1 + 32;
- 
-        if (c2 >= 'A' && c2 <= 'Z')
-            c2 = c2 + 32;
- 
-        if (c1 != c2)
-        {
-            return false;
-        }
- 
-        i = i + 1;
-        j = j - 1;
+        return true;
     }
- 
-    return true;
+    else
+    {
+        return false;
+    }
+}
+
+bool Maj(char car)
+{
+    if(car >= 'A' && car <= 'Z')
+    {
+        return true;
+    }
+    
+    return false;
+}
+
+char Maj_to_min(char car)
+{
+    car = car + ('a' - 'A');
+
+    return car;
+}
+
+bool palindrome_phrase(const type_tab &tab, int taille)
+{
+    type_tab Tableaux_temp;
+    int j = 0;
+
+    for(int i = 0; i<= taille - 1; i++)
+    {
+        if(Lettre(tab[i]))
+        {
+            if(Maj(tab[i]))
+            {
+                Tableaux_temp[j] = Maj_to_min(tab[i]);
+            }
+            else
+            {
+                Tableaux_temp[j] = tab[i];
+            }
+
+            j++;
+        }
+    }
+
+    return palindrome(Tableaux_temp, j);
+}
+
+int main()
+{
+    return 0;
 }
